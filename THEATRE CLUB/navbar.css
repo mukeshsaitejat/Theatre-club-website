@@ -1,0 +1,172 @@
+:root {
+  --bg-dark: #0b0b0f;
+  --gold: #d4af37;
+  --text: #eaeaea;
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  z-index: 30;
+  background: rgba(15,15,20,0.55);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  height: 36px;
+}
+
+.logo span {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+/* DESKTOP NAV */
+.nav-links.desktop {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links.desktop a {
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: rgba(234,234,234,0.75);
+}
+
+.nav-links.desktop a.active,
+.nav-links.desktop a:hover {
+  color: var(--gold);
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--gold);
+  transition: 0.4s;
+}
+
+/* ================= MOBILE DRAWER ================= */
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 75%;
+  max-width: 300px;
+  height: 100vh;
+  background: rgba(12,12,18,0.98);
+  backdrop-filter: blur(20px);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+}
+
+.nav-drawer.open {
+  transform: translateX(0);
+}
+
+.nav-drawer ul {
+  list-style: none;
+  width: 100%;
+  text-align: center;
+}
+
+.nav-drawer li {
+  margin: 22px 0;
+}
+
+.nav-drawer a {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  color: rgba(234,234,234,0.85);
+  text-decoration: none;
+}
+
+.nav-drawer a.active,
+.nav-drawer a:hover {
+  color: var(--gold);
+}
+
+/* BACKDROP */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 20;
+}
+
+.backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .nav-links.desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .logo span {
+    display: none;
+  }
+
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+  }
+}
+.navbar {
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(15,15,20,0.75);
+  backdrop-filter: blur(18px);
+}

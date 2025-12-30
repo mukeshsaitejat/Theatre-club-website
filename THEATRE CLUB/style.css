@@ -1,0 +1,330 @@
+:root {
+  --bg-dark: #0b0b0f;
+  --gold: #d4af37;
+  --text: #eaeaea;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body.lock { overflow: hidden; }
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  z-index: 1000;
+  isolation: isolate;
+  background: rgba(15,15,20,0.55);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img { height: 36px; }
+
+.logo span {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+/* DESKTOP NAV */
+.nav-links.desktop {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links.desktop a {
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: rgba(234,234,234,0.75);
+  transition: color 0.3s ease;
+}
+
+.nav-links.desktop a:hover,
+.nav-links.desktop a.active {
+  color: var(--gold);
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* MOBILE DRAWER */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 75%;
+  max-width: 300px;
+  height: 100vh;
+  background: rgba(12,12,18,0.98);
+  backdrop-filter: blur(20px);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+}
+
+.nav-drawer.open { transform: translateX(0); }
+
+.nav-drawer ul {
+  list-style: none;
+  width: 100%;
+  text-align: center;
+}
+
+.nav-drawer li { margin: 22px 0; }
+
+.nav-drawer a {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  color: rgba(234,234,234,0.85);
+  text-decoration: none;
+}
+
+.nav-drawer a.active,
+.nav-drawer a:hover {
+  color: var(--gold);
+}
+
+/* BACKDROP */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 850;
+}
+
+.backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(0,0,0,0.95)),
+    url("lights.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding-top: 120px;
+}
+
+.hero-content { z-index: 5; }
+
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: 88px;
+  letter-spacing: 14px;
+  margin-bottom: 24px;
+}
+
+.hero-title span { display: block; }
+
+.hero-subtitle {
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  position: relative;
+  padding: 16px 42px;
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 60%
+  );
+  opacity: 0;
+}
+
+.btn:hover::after { opacity: 1; }
+
+.primary {
+  background: linear-gradient(135deg, #d4af37, #f5d76e);
+  color: #111;
+}
+
+.secondary {
+  border: 1px solid rgba(212,175,55,0.6);
+  color: var(--gold);
+}
+
+/* ================= MOBILE FIXES ================= */
+@media (max-width: 768px) {
+
+  .navbar {
+    top: 12px;
+    left: 12px;
+    transform: none;
+    width: calc(100% - 24px);
+    border-radius: 14px;
+  }
+
+  .nav-inner {
+    padding: 12px 18px;
+  }
+
+  .nav-links.desktop { display: none; }
+  .menu-toggle { display: flex; }
+  .logo span { display: none; }
+
+  .hero {
+    padding-top: 100px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    letter-spacing: 6px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px 0;
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+}
+
+/* ================= BUTTON ANIMATION ================= */
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ================= GRAIN ================= */
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.08;
+}
+/* ================= ABOUT END (FINAL) ================= */
+
+.about-end {
+  position: relative;
+  z-index: 10;
+
+  padding: 140px 20px 120px;
+  background: #000;            /* solid black end */
+  text-align: center;
+}
+
+/* subtle depth, not affecting height */
+.about-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255,255,255,0.03),
+    rgba(0,0,0,1)
+  );
+  pointer-events: none;
+}
+
+.about-end h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.about-end p {
+  font-size: 15px;
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+
+.end-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.end-details span {
+  padding: 12px 22px;
+  border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0.85;
+  white-space: nowrap;
+}

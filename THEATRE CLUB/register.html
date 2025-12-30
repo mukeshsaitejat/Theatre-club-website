@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theatre Club | Event Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Navbar CSS -->
+  <link rel="stylesheet" href="navbar.css">
+
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --gold:#d4af37;
+      --text:#eaeaea;
+      --muted:#9a9a9a;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      min-height:100vh;
+    }
+
+    /* ===== PAGE ===== */
+    .register-page{
+      min-height:100vh;
+      padding:120px 20px 40px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .register-box{
+      width:100%;
+      max-width:520px;
+      background:rgba(15,15,20,0.65);
+      border:1px solid rgba(212,175,55,0.25);
+      backdrop-filter:blur(16px);
+      border-radius:18px;
+      padding:42px 36px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.6);
+      text-align:center;
+      animation:fadeUp .7s ease;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    h1{
+      font-family:'Cinzel',serif;
+      letter-spacing:1px;
+      margin-bottom:12px;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:15px;
+      margin-bottom:28px;
+      line-height:1.6;
+    }
+
+    .info{
+      text-align:left;
+      font-size:14px;
+      color:#cfcfcf;
+      margin-bottom:32px;
+      line-height:1.7;
+    }
+
+    .info li{
+      margin-bottom:10px;
+    }
+
+    .register-btn{
+      display:block;
+      width:100%;
+      padding:16px;
+      font-size:16px;
+      background:transparent;
+      color:var(--gold);
+      border:1px solid var(--gold);
+      border-radius:50px;
+      text-decoration:none;
+      transition:.3s;
+    }
+    
+    .register-btn:hover{
+      background:var(--gold);
+      color:#000;
+    }
+
+    .trust{
+      margin-top:26px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    @media(max-width:600px){
+      .register-box{padding:32px 24px}
+      h1{font-size:22px}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="image.png" alt="Theatre Club Logo">
+      <span>THEATRE CLUB</span>
+    </div>
+
+    <ul class="nav-links desktop">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="register.html" class="active">Register</a></li>
+    </ul>
+
+    <div class="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="nav-drawer">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sponsors.html">Sponsors</a></li>
+    <li><a href="register.html">Register</a></li>
+  </ul>
+</div>
+
+<div class="backdrop"></div>
+
+<!-- ===== REGISTRATION ===== -->
+<section class="register-page">
+  <div class="register-box">
+
+    <h1>Event Registration</h1>
+
+    <p class="subtitle">
+      Secure your slot for Theatre Club events.<br>
+      Payment verification is done manually by our team.
+    </p>
+
+    <ul class="info">
+      <li> Select your event & view price</li>
+      <li> Upload payment screenshot</li>
+      <li> QR code will be sent after verification</li>
+      <li> Show QR at event entry</li>
+    </ul>
+
+    <a 
+      href="https://docs.google.com/forms/d/e/1FAIpQLScyOQtQWu5NRZU6LQlb8IyTxutWJo6pWCLXY7Tu_J0-Y5hAyw/viewform?usp=publish-editor"
+      target="_blank"
+      class="register-btn">
+      Proceed to Registration Form
+    </a>
+
+    <p class="trust">
+      © Theatre Club • Official Registration Portal
+    </p>
+
+  </div>
+</section>
+
+</body>
+</html>

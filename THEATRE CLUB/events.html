@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Events | Theatre Carnival</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+
+    <div class="logo">
+      <img src="image.png" alt="Theatre Club Logo">
+      <span>THEATRE CLUB</span>
+    </div>
+
+    <ul class="nav-links desktop">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+    </ul>
+
+    <div class="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+</nav>
+
+<div class="nav-drawer">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sponsors.html">Sponsors</a></li>
+    
+  </ul>
+</div>
+
+<div class="backdrop"></div>
+
+
+<!-- HERO -->
+<section class="events-hero">
+  <h1>EVENTS</h1>
+  <p>Every performance is a story waiting to breathe.</p>
+</section>
+
+<!-- EVENTS GRID -->
+ <!-- EVENTS GRID -->
+<section class="events-grid">
+
+  <!-- RECRUITMENTS -->
+  <div class="event-card blackout">
+    <img src="recruitments.png" alt="Recruitments">
+    <div class="event-overlay"></div>
+    <div class="event-content">
+      <span class="event-tag">Recruitments</span>
+      <h2>RECRUITMENTS</h2>
+      <p>Get a chance to join us.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdKm2q2CcggENjNs7kWDzrJRCsFJ1LUivMUptepjz7dcP-A7w/viewform?usp=publish-editor" class="event-btn">
+        Register
+      </a>
+    </div>
+  </div>
+
+  <!-- 8-SHORTS -->
+  <div class="event-card blackout">
+    <img src="design.png" alt="8 Shorts">
+    <div class="event-overlay"></div>
+    <div class="event-content">
+      <span class="event-tag">Drama</span>
+      <span class="event-tag">CINEVERSE</span>
+      <h2>8-SHORTS</h2>
+      <p>Showcase your shortfilm.</p>
+      <a href="#" class="event-btn">COMING SOON</a>
+    </div>
+  </div>
+
+  <!-- FM SHOW -->
+  <div class="event-card blackout">
+    <img src="design.png" alt="FM Show">
+    <div class="event-overlay"></div>
+    <div class="event-content">
+      <span class="event-tag">FM Show</span>
+      <span class="event-tag">CINEVERSE</span>
+      <h2>ON-AIR WITH SPARK FM</h2>
+      <p>Show your talent on a big stage.</p>
+      <a href="#" class="event-btn">COMING SOON</a>
+    </div>
+  </div>
+
+  <!-- RAMP WALK -->
+  <div class="event-card blackout">
+    <img src="design.png" alt="Ramp Walk">
+    <div class="event-overlay"></div>
+    <div class="event-content">
+      <span class="event-tag">Ramp Walk</span>
+      <span class="event-tag">CINEVERSE</span>
+      <h2>PersonaX Awards</h2>
+      <p>No fear. Just instinct and chaos.</p>
+      <a href="#" class="event-btn">COMING SOON</a>
+    </div>
+  </div>
+
+</section>
+
+<script src="events.js"></script>
+<script src="navbar.js"></script>
+<script>
+document.querySelectorAll('.blackout').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+  });
+});
+</script>
+
+</body>
+</html>

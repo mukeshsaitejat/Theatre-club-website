@@ -1,0 +1,338 @@
+:root {
+  --bg-dark: #0b0b0f;
+  --gold: #d4af37;
+  --text: #eaeaea;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body.lock { overflow: hidden; }
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  z-index: 30;
+  background: rgba(15,15,20,0.55);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img { height: 36px; }
+
+.logo span {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.nav-links.desktop {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links.desktop a {
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: rgba(234,234,234,0.75);
+}
+
+.nav-links.desktop a.active,
+.nav-links.desktop a:hover {
+  color: var(--gold);
+}
+
+/* ================= HERO ================= */
+.events-hero {
+  padding-top: 220px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.events-hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 72px;
+  letter-spacing: 12px;
+  margin-bottom: 16px;
+}
+
+.events-hero p { opacity: 0.8; }
+
+/* ================= EVENTS GRID ================= */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 40px;
+  padding: 80px;
+}
+
+/* ================= EVENT CARD ================= */
+.event-card {
+  position: relative;
+  height: 420px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+
+  background: #0c0c0c;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.45s ease;
+}
+
+/* IMAGE */
+.event-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) contrast(1.1);
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+/* OVERLAY (CONTROLLED – NOT KILLING TEXT) */
+.event-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 20%,
+    rgba(0,0,0,0.35) 60%,
+    rgba(0,0,0,0.15)
+  );
+  z-index: 1;
+}
+
+/* CONTENT — THIS WAS THE ISSUE */
+.event-content {
+  position: absolute;
+  bottom: 26px;
+  left: 26px;
+  right: 26px;
+  z-index: 3;
+
+  transition: transform 0.45s ease;
+}
+
+/* TAG */
+.event-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(212,175,55,0.18);
+  color: var(--gold);
+  font-size: 12px;
+}
+
+/* 🔥 EVENT NAME — NOW CLEAR AF */
+.event-content h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: #fff;
+
+  text-shadow:
+    0 4px 12px rgba(0,0,0,0.9);
+}
+
+/* DESCRIPTION */
+.event-content p {
+  font-size: 14px;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+/* BUTTON */
+.event-btn {
+  display: inline-block;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(212,175,55,0.6);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 13px;
+}
+.event-btn:hover {
+  background: rgba(212,175,55,0.1);
+}
+/* ================= 🎭 BEST HOVER EFFECT ================= */
+.event-card:hover {
+  transform: translateY(-14px) scale(1.035);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.75),
+    0 0 40px rgba(212,175,55,0.15);
+}
+
+.event-card:hover img {
+  transform: scale(1.12);
+  filter: brightness(0.6) contrast(1.15);
+}
+
+.event-card:hover .event-content {
+  transform: translateY(-8px);
+}
+
+/* THEATRE LIGHT SWEEP */
+.event-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    120deg,
+    transparent 45%,
+    rgba(255,255,255,0.18) 50%,
+    transparent 55%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.9s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.event-card:hover::after {
+  transform: translateX(100%);
+}
+
+/* ================= MOBILE — UNTOUCHED ================= */
+@media (max-width: 768px) {
+
+  .events-hero {
+    padding: 180px 16px 80px;
+  }
+
+  .events-hero h1 {
+    font-size: 40px;
+    letter-spacing: 6px;
+  }
+
+  .events-grid {
+    padding: 40px 16px;
+    gap: 28px;
+  }
+
+  .event-card {
+    height: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .nav-links.desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .logo span {
+    display: none;
+  }
+
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .streams {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 6vw;
+  }
+
+  .column.fast {
+    display: none;
+  }
+
+  .column img {
+    height: 200px;
+  }
+
+  .about-content {
+    padding: 180px 16px 0;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+}
+/* ================= ABOUT END (FINAL) ================= */
+
+.about-end {
+  position: relative;
+  z-index: 10;
+
+  padding: 140px 20px 120px;
+  background: #000;            /* solid black end */
+  text-align: center;
+}
+
+/* subtle depth, not affecting height */
+.about-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255,255,255,0.03),
+    rgba(0,0,0,1)
+  );
+  pointer-events: none;
+}
+
+.about-end h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.about-end p {
+  font-size: 15px;
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+
+.end-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.end-details span {
+  padding: 12px 22px;
+  border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
